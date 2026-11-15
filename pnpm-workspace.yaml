@@ -1,7 +1,13 @@
 allowBuilds:
   unrs-resolver: false
 overrides:
-  axios: 0.33.0
-  follow-redirects: 1.16.0
+  axios: 0.34.0
+  follow-redirects: 1.16.2
+  dompurify: 3.4.17
+  '@traptitech/markdown-it-katex>katex': 0.18.7
+  'mermaid>katex': 0.18.7
+  vite: 8.3.3
+  zod: 4.6.6
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.1
 patchedDependencies:
   gitalk@1.8.0: patches/gitalk@1.8.0.patch

@@ -14,7 +14,8 @@
 
 ```sh
 pnpm install --frozen-lockfile
-CONTENT_ROOT=/Users/allovince/Developer/avnpc.content/source pnpm dev
+make start
+make status
 ```
 
 开发服务器监听 `127.0.0.1:18348`。外部服务配置与 OAuth Secret 不需要放进前端环境文件；本地评论显示需要相应的公开 Client ID 和 OAuth Worker URL。配置边界见 [配置](../operations/config.md)。

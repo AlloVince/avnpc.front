@@ -7,7 +7,7 @@
 - 名称与目标：`avnpc.front`，avnpc.com 当前生产静态博客。仓库根目录是 Next.js 16 App Router 静态导出，读取 `avnpc.content` 的 Markdown 构建后发布到 Cloudflare Pages。
 - 边界：负责静态构建、页面展示、浏览器交互、Gitalk 评论 UI 与 `worker/gitalk-oauth/`、Pages 发布链路；不负责后端 API/数据库、文章内容源（属 `avnpc.content`）、Cloudflare/GitHub 凭据与 DNS 配置。系统边界见 [边界](docs/architecture/boundaries.md)。
 - 按任务阅读：入口表在 [docs/index.md](docs/index.md)。结构与数据流 [架构概览](docs/architecture/overview.md)；静态实现与 front matter 规则 [现代前端](docs/development/modern-web.md)；环境 [setup](docs/development/setup.md) / [commands](docs/development/commands.md) / [testing](docs/development/testing.md)；发布与配置 [deploy](docs/operations/deploy.md) / [config](docs/operations/config.md) / [runtime](docs/operations/runtime.md)。
-- 正式命令：`package.json` scripts 与 [命令表](docs/development/commands.md)——`pnpm install --frozen-lockfile`、`pnpm lint`、`pnpm test`、`pnpm build`（需 `CONTENT_ROOT`）、`pnpm dev`、`pnpm start`。发布只由 `.github/workflows/deploy-blog.yml` 执行，Worker 部署用文档中的 `pnpm dlx wrangler@4.136.3` 命令。
+- 仓库级开发生命周期统一使用根 `Makefile` 的 `make start｜stop｜restart｜status`，只管理本仓 Next.js 开发实例，不跨仓启动内容服务或后端。测试、构建与发布仍使用 `package.json` scripts；底层 `pnpm dev` 仅用于实现/调试 Make。发布只由 `.github/workflows/deploy-blog.yml` 执行，Worker 部署用文档中的 `pnpm dlx wrangler@4.136.3` 命令。
 - 已有基础设施：`lib/`（内容读取、查询参数、日期、feed、Markdown）、`components/`（展示与评论 UI）、`scripts/validate-content.js`（构建输入校验）、`tests/`（Vitest）、`patches/`、`worker/gitalk-oauth/`。新增读取、渲染、feed 或校验能力前先扩展这些位置。
 - 所属系统：`../avnpc.super`（总仓）。系统地图与 ownership 见其 [仓库登记表](../avnpc.super/docs/architecture/repositories.md)，当前工作见 [当前状态](../avnpc.super/docs/status/current.md)，事实归属与审批门槛见 [责任边界](../avnpc.super/docs/architecture/boundaries.md)。跨仓改动按总仓 `AGENTS.md` 的 L2 流程确认。
 
